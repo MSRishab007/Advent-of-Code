@@ -30,3 +30,25 @@ with open(r"2026/Day04/input.txt") as file:
                 answer1+=j
                 break                  
 print("First Answer:",answer1)
+answer2=0
+with open(r"2026/Day04/input.txt") as file:
+    data = file.read().replace("\n","")
+    n=len(data)
+    for j in range(1,n+1):
+        flag=True
+        temp=[-1 for k in range(0,j)]
+        for k in range(0,n):
+            actual=data[k]
+            expected=temp[k%j]
+            if  actual not in mapping:
+                continue
+            actual=mapping[data[k]]
+            if expected==-1:
+                temp[k%j]=actual
+            elif expected!=actual:
+                flag=False
+                break
+        if flag:
+            answer2+=j
+            break
+print("Second Answer:",answer2)
